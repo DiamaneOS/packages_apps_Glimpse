@@ -5,6 +5,7 @@
 
 package org.lineageos.glimpse.ext
 
+import android.content.ClipData
 import android.content.Intent
 import org.lineageos.glimpse.models.Media
 import org.lineageos.glimpse.models.MediaType
@@ -32,6 +33,10 @@ fun buildShareIntent(vararg medias: Media) = Intent().apply {
                 "*/*"
             }
         }
+    }
+    // The share sheet reads its preview through this: createChooser hands it the grant only for ClipData.
+    clipData = ClipData(null, arrayOf(type), ClipData.Item(medias[0].uri)).also { clip ->
+        medias.drop(1).forEach { clip.addItem(ClipData.Item(it.uri)) }
     }
     flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
 }

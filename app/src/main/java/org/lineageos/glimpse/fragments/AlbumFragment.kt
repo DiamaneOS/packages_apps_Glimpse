@@ -167,7 +167,9 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
                     }
 
                     R.id.share -> {
-                        requireActivity().startActivity(buildShareIntent(*selection))
+                        requireActivity().startActivity(
+                            Intent.createChooser(buildShareIntent(*selection), null)
+                        )
 
                         true
                     }
