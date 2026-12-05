@@ -609,12 +609,21 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
             }
 
             launch {
+                // Edit only where an app can edit the file: a raw photo or a video otherwise asks for write
+                // access and then opens a chooser with no apps.
+                combine(viewModel.displayedMedia, viewModel.readOnly) { media, readOnly ->
+                    media?.takeIf { !readOnly }
+                }.collectLatest { media ->
+                    adjustButton.isVisible = media != null && withContext(Dispatchers.IO) {
+                        packageManager.queryIntentActivities(buildEditIntent(media), 0).isNotEmpty()
+                    }
+                }
+            }
+
+            launch {
                 viewModel.readOnly.collectLatest { readOnly ->
                     // Update favorite button
                     favoriteButton.isVisible = !readOnly
-
-                    // Update adjust button
-                    adjustButton.isVisible = !readOnly
 
                     // Update delete button
                     deleteButton.isVisible = !readOnly

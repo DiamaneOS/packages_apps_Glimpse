@@ -21,6 +21,14 @@
     <queries>
         <provider android:authorities="app.grapheneos.camera.portrait" />
         <package android:name="app.grapheneos.camera" />
+        <intent>
+            <action android:name="android.intent.action.EDIT" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.EDIT" />
+            <data android:mimeType="video/*" />
+        </intent>
     </queries>
 
     <application
